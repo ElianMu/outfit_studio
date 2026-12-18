@@ -1,0 +1,16 @@
+const P = { fill: "none", stroke: "currentColor", strokeWidth: 1.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+type I = { className?: string };
+export const IHome = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M4 10.5 12 4l8 6.5V20H4z" /><path d="M10 20v-5h4v5" /></svg>;
+export const IHanger = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M12 7.5a2 2 0 1 1 2-2c0 1.2-2 1.5-2 3v1" /><path d="M12 9.5 3 16.5h18z" /></svg>;
+export const IPlus = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M12 5v14M5 12h14" /></svg>;
+export const ISpark = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>;
+export const IUser = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5" /></svg>;
+export const ILock = ({ className = "w-4 h-4" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><rect x="5" y="11" width="14" height="9" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>;
+export const IHeart = ({ className = "w-5 h-5", on }: I & { on?: boolean }) => <svg viewBox="0 0 24 24" className={className} {...P} fill={on ? "currentColor" : "none"}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>;
+export const IBack = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M15 5l-7 7 7 7" /></svg>;
+export const ICamera = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>;
+export const IImage = ({ className = "w-6 h-6" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><rect x="4" y="5" width="16" height="14" /><path d="m4 16 5-5 4 4 2-2 5 5" /><circle cx="15.5" cy="9" r="1.3" /></svg>;
+export const ISend = ({ className = "w-5 h-5" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
+export const IClose = ({ className = "w-5 h-5" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M6 6l12 12M18 6 6 18" /></svg>;
+export const ISwap = ({ className = "w-4 h-4" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><path d="M7 7h11l-3-3M17 17H6l3 3" /></svg>;
+export const ISearch = ({ className = "w-5 h-5" }: I) => <svg viewBox="0 0 24 24" className={className} {...P}><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></svg>;
