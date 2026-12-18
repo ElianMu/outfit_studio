@@ -6,11 +6,11 @@ const bodoni = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni", disp
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "VESTIAIRE",
+  title: "ELIANMU",
   description: "One Photo. One Wardrobe. Endless Outfits.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
-  appleWebApp: { capable: true, title: "VESTIAIRE", statusBarStyle: "default" },
+  icons: { icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
+  appleWebApp: { capable: true, title: "ELIANMU", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = {

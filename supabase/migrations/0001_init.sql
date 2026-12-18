@@ -1,4 +1,4 @@
--- VESTIAIRE — initial schema
+-- ELIANMU — initial schema
 -- Run once in Supabase: Dashboard → SQL Editor → paste this file → Run.
 -- Every table is private per user (Row Level Security: user_id = auth.uid()).
 

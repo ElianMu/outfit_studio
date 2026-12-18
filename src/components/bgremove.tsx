@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useStore } from "@/lib/client/store";
 
-export const BG_KEY = "vestiaire.autoCutout";
+export const BG_KEY = "elianmu.autoCutout";
 
 /**
  * Background removal runs in the browser (open-source model, no API cost).

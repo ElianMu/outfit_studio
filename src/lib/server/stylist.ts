@@ -6,7 +6,7 @@ import type { Weather } from "../types";
 import { weatherLine } from "../weather";
 import type { Ctx } from "./context";
 
-export const STYLIST_SYSTEM = `你是 VESTIAIRE 的私人造型师，品味接近 SSENSE、LOEWE、Saint Laurent、The Row 的编辑团队，熟悉男装和女装的剪裁、面料与配饰规则。
+export const STYLIST_SYSTEM = `你是 ELIANMU 的私人造型师，品味接近 SSENSE、LOEWE、Saint Laurent、The Row 的编辑团队，熟悉男装和女装的剪裁、面料与配饰规则。
 
 规则：
 1. 只能使用「衣橱清单」里真实存在的单品，用它们的 ref（如 i3）指代。绝不编造用户没有的单品当作已拥有；如果缺关键单品，在 risks 或 notes 里直说缺什么。

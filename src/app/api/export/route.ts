@@ -15,9 +15,9 @@ export async function GET(req: Request) {
   const fmt = new URL(req.url).searchParams.get("format") || "json";
   if (fmt === "csv") {
     const { data } = await u.sb.from("wardrobe_items").select("*").order("created_at");
-    return new Response("\ufeff" + csv(data || []), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="vestiaire-wardrobe.csv"` } });
+    return new Response("\ufeff" + csv(data || []), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="elianmu-wardrobe.csv"` } });
   }
   const out: Record<string, unknown> = { exported_at: new Date().toISOString() };
   for (const t of TABLES) out[t] = (await u.sb.from(t).select("*")).data || [];
-  return new Response(JSON.stringify(out, null, 2), { headers: { "content-type": "application/json", "content-disposition": `attachment; filename="vestiaire-export.json"` } });
+  return new Response(JSON.stringify(out, null, 2), { headers: { "content-type": "application/json", "content-disposition": `attachment; filename="elianmu-export.json"` } });
 }

@@ -50,7 +50,7 @@ export default function Home() {
   return (
     <main className="fade-in">
       <header className="safe-t px-5 pt-6 pb-5 text-center border-b hair">
-        <p className="wordmark text-[22px]">VESTIAIRE</p>
+        <p className="wordmark text-[22px]">ELIANMU</p>
         <p className="eyebrow mt-3">{dateLine}</p>
         <p className="text-sm mt-2">
           {w ? <>{w.city} · {w.condition} · {Math.round(w.tempMin)}° / {Math.round(w.tempMax)}° · 体感 {Math.round(w.feelsMin)}°–{Math.round(w.feelsMax)}°{w.precipProb >= 30 ? ` · 降水 ${w.precipProb}%` : ""}{w.windMax >= 30 ? ` · 风 ${Math.round(w.windMax)}km/h` : ""}</>
