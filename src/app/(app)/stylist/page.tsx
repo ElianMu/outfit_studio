@@ -91,7 +91,7 @@ export default function Stylist() {
       <div className="flex-1 px-5 pt-5 space-y-6">
         {!msgs.length && (
           <div className="pt-6">
-            <p className="display italic text-2xl leading-snug">今天想穿成什么样？</p>
+            <p className="serif-i text-[30px] leading-snug">今天想穿成什么样？</p>
             <p className="text-sm mute mt-2">我能看到你的整个衣橱、档案、长期偏好和今天的天气。也可以发商品截图问要不要买，或发一张穿搭图让我用你的衣服复刻。</p>
             <div className="mt-6 space-y-2">{SUGGEST.map((s) => <button key={s} onClick={() => send(s)} className="block w-full text-left text-sm py-3 border-b hair">{s}</button>)}</div>
           </div>

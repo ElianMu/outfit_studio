@@ -67,11 +67,11 @@ export default function LookPage() {
 
   return (
     <main>
-      <PageHead back en="The Look" title={o.name} right={<button onClick={favorite} aria-label={o.is_favorite ? "取消收藏" : "收藏"} className={o.is_favorite ? "accent" : ""}><IHeart on={o.is_favorite} /></button>} />
+      <PageHead back en="The Look" title="穿搭" right={<button onClick={favorite} aria-label={o.is_favorite ? "取消收藏" : "收藏"} className={o.is_favorite ? "accent" : ""}><IHeart on={o.is_favorite} /></button>} />
       <Collage outfit={o} />
       <section className="px-5 pt-6">
         <div className="flex items-start justify-between gap-4">
-          <div><p className="text-xs mute">{o.style_tags.join(" · ")}</p><h1 className="text-2xl mt-1 leading-snug">{o.name}</h1></div>
+          <div><p className="eyebrow">{o.style_tags.join(" · ")}</p><h1 className="serif-i text-[26px] mt-2 leading-snug">{o.name}</h1></div>
           {o.total_score != null && <div className="text-right"><p className="display text-4xl leading-none">{o.total_score}</p><p className="eyebrow mt-1">Score</p></div>}
         </div>
         {a.summary && <p className="text-[15px] leading-relaxed mt-4">{a.summary}</p>}

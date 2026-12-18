@@ -88,7 +88,7 @@ function ProfileForm() {
   return (
     <div>
       <p className="text-sm mute">所有信息都是选填，只有你自己能看到。</p>
-      <details className="mt-4 border hair px-4 py-3">
+      <details className="mt-4 plate px-4 py-4">
         <summary className="text-sm cursor-pointer">粘贴一段自我介绍，让 AI 帮你填</summary>
         <textarea className="field text-sm min-h-32 mt-3" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="比如：身高、体重、腰围、鞋码、常住城市、喜欢的颜色和版型……" />
         <button className="btn btn-ghost w-full mt-3" disabled={busy || !paste.trim()} onClick={parse}>AI 整理</button>
@@ -169,13 +169,13 @@ function Calendar() {
         <button className="text-sm underline" onClick={() => setM(new Date(m.getFullYear(), m.getMonth() + 1, 1))}>下个月</button>
       </div>
       <div className="grid grid-cols-7 mt-4 text-center text-[11px] mute">{"一二三四五六日".split("").map((d) => <span key={d} className="py-1">{d}</span>)}</div>
-      <div className="grid grid-cols-7 border-t border-l hair">
-        {Array.from({ length: lead }).map((_, i) => <span key={"l" + i} className="aspect-square border-r border-b hair" />)}
+      <div className="grid grid-cols-7 gap-px">
+        {Array.from({ length: lead }).map((_, i) => <span key={"l" + i} className="aspect-square" />)}
         {Array.from({ length: days }).map((_, i) => {
           const d = `${ym}-${String(i + 1).padStart(2, "0")}`; const w = by[d];
           const first = w?.[0]?.item_ids.map((id) => byId(id)).find((x) => x && ["top", "set", "outer"].includes(CAT[x.category]?.slot));
           return (
-            <button key={d} onClick={() => setSel(d)} className={`relative aspect-square border-r border-b hair text-[11px] ${sel === d ? "bg-[var(--plate)]" : ""}`}>
+            <button key={d} onClick={() => setSel(d)} className={`relative aspect-square text-[11px] ${sel === d ? "bg-[var(--fg)] text-[var(--bg)]" : ""}`}>
               {first && <ItemThumb item={first} className="absolute inset-1" />}
               <span className="absolute top-1 left-1.5">{i + 1}</span>
             </button>
@@ -229,10 +229,10 @@ function Stats() {
   const colors = s.count((i) => [i.color_name || "?"]).slice(0, 10);
   return (
     <div className="space-y-10">
-      <div className="grid grid-cols-2 border-t border-l hair">
+      <div className="grid grid-cols-2 gap-x-6">
         {[["在衣橱", `${s.have.length}`], ["累计购买", Object.entries(s.spend).map(([c, v]) => `${Math.round(v).toLocaleString()} ${c}`).join(" + ") || "—"],
           ["当前持有成本", Object.entries(s.holding).map(([c, v]) => `${Math.round(v).toLocaleString()} ${c}`).join(" + ") || "—"], ["价格覆盖", `${s.priced.length}/${items.length} 件`]].map(([k, v]) => (
-          <div key={k} className="p-4 border-r border-b hair"><p className="eyebrow">{k}</p><p className="display text-xl mt-2 break-words">{v}</p></div>
+          <div key={k} className="py-5 border-b hair"><p className="eyebrow">{k}</p><p className="display text-[26px] mt-2 break-words leading-tight">{v}</p></div>
         ))}
       </div>
       <p className="text-xs mute -mt-7">没有价格的单品不计入金额。多币种分开统计，下方按金额最多的币种（{s.cur || "—"}）作图。</p>
