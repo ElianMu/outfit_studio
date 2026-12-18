@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "VESTIAIRE",
   description: "One Photo. One Wardrobe. Endless Outfits.",
   manifest: "/manifest.webmanifest",
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
   appleWebApp: { capable: true, title: "VESTIAIRE", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
