@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import sharp from "sharp";
+import { studioCutout } from "./studio";
 import { ask, askWithSearch } from "../ai";
 import { colorName } from "../color";
 import { ExtractResult, type Extracted } from "../schemas";
@@ -15,7 +16,7 @@ const EXTRACT_SYSTEM = `你是 ELIANMU 的衣橱录入助手。用户上传的�
 - 只写能从图片/文字确认或合理推测的信息。品牌、型号、尺码、价格、购买日期、材质成分：看得到才填，source=confirmed；看不到就 null 或 source=unknown；凭视觉推测的写 source=ai 并给出 0-1 置信度。严禁编造品牌、材质、价格或真实尺寸。
 - attributes 尽量覆盖：材质、视觉质感（哑光/亮面/缎面/磨砂/金属感）、版型（修身/合身/宽松/Oversized）、剪裁（宽肩/垫肩/收腰/落肩/高腰/微喇…）、结构（领型/袖型/肩部/裤脚/扣子）、面料特征（垂坠/厚度/挺括/透明度）、长度（短款/常规/中长/长款）；裤装写腰位、裤型、裤长、裤腿宽度、堆积程度；鞋写鞋头、鞋底厚度、跟高、筒高、视觉体积；首饰配饰写相对大小、金属颜色、视觉重量、细节复杂度、存在感。
 - 截图里若有尺码表或明确的厘米数据，写进 measurements（source=confirmed）；没有就从比例推测（source=ai，value_cm 可以为 null，用 value_text 描述如「中长款，约到大腿中部」）。
-- bbox 给出该商品在图里的范围（0-1）；文字输入时 bbox 给 0,0,1,1。
+- bbox 给出该商品在图里的范围（0-1），要紧贴商品的外轮廓，不要带进别的商品或大片背景；文字输入时 bbox 给 0,0,1,1。
 - 风格标签优先从这些里选：静奢、老钱风、法式优雅、意式绅士、暗黑先锋、极简、当代奢华、中古、复古、通勤、休闲、街头、运动、正式、浪漫、设计感。
 - 全部用简体中文。`;
 
@@ -27,9 +28,10 @@ export async function existingList(sb: SupabaseClient) {
   return { refs, text };
 }
 
-async function crop(buf: Buffer, b: Extracted["bbox"]) {
-  const img = sharp(buf).rotate();
-  const m = await img.metadata();
+async function crop(raw: Buffer, b: Extracted["bbox"]) {
+  // Apply EXIF orientation first: metadata() reports the un-rotated size, which skews crops of phone photos.
+  const buf = await sharp(raw).rotate().toBuffer();
+  const m = await sharp(buf).metadata();
   const W = m.width!, H = m.height!;
   let x0 = Math.max(0, Math.min(1, b.x0)), y0 = Math.max(0, Math.min(1, b.y0)), x1 = Math.max(0, Math.min(1, b.x1)), y1 = Math.max(0, Math.min(1, b.y1));
   if (x1 <= x0 || y1 <= y0) return null;
@@ -37,7 +39,7 @@ async function crop(buf: Buffer, b: Extracted["bbox"]) {
   const px = (x1 - x0) * 0.06, py = (y1 - y0) * 0.06;
   x0 = Math.max(0, x0 - px); y0 = Math.max(0, y0 - py); x1 = Math.min(1, x1 + px); y1 = Math.min(1, y1 + py);
   const left = Math.round(x0 * W), top = Math.round(y0 * H), width = Math.max(8, Math.round((x1 - x0) * W)), height = Math.max(8, Math.round((y1 - y0) * H));
-  const out = await sharp(buf).rotate().extract({ left, top, width: Math.min(width, W - left), height: Math.min(height, H - top) }).jpeg({ quality: 88 }).toBuffer({ resolveWithObject: true });
+  const out = await sharp(buf).extract({ left, top, width: Math.min(width, W - left), height: Math.min(height, H - top) }).jpeg({ quality: 88 }).toBuffer({ resolveWithObject: true });
   return out;
 }
 
@@ -109,6 +111,15 @@ export async function processUpload(sb: SupabaseClient, uid: string, uploadId: s
           const path = `${uid}/items/${itemId}/crop-${uploadId.slice(0, 8)}-${n}.jpg`;
           const r = await sb.storage.from(BUCKET).upload(path, c.data, { contentType: "image/jpeg", upsert: true });
           if (!r.error) imgs.push({ user_id: uid, item_id: itemId, kind: "crop", storage_path: path, width: c.info.width, height: c.info.height, is_primary: !hasImgs });
+        }
+        // Studio cut-out on the server when the background is plain, so the item looks like a product shot right away.
+        if (!hasImgs) {
+          const cut = await studioCutout(c?.data ?? buf).catch(() => null);
+          if (cut) {
+            const cpath = `${uid}/items/${itemId}/cutout.png`;
+            const r = await sb.storage.from(BUCKET).upload(cpath, cut, { contentType: "image/png", upsert: true });
+            if (!r.error) { for (const m of imgs) m.is_primary = false; imgs.push({ user_id: uid, item_id: itemId, kind: "cutout", storage_path: cpath, is_primary: true }); }
+          }
         }
         await sb.from("item_images").insert(imgs);
       }

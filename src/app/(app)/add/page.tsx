@@ -56,7 +56,7 @@ export default function Add() {
     <main>
       <PageHead en="Upload" title="添加单品" />
       <section className="px-5 pt-6">
-        <p className="serif-i text-[30px] leading-snug">上传照片，剩下的交给 AI。</p>
+        <p className="serif-i text-[18px] leading-snug">上传照片，剩下的交给 AI。</p>
         <p className="text-sm mute mt-2">商品图、模特图、上身照、淘宝订单或详情页截图都可以。一张截图里有几件，就会拆成几件。</p>
         <div className="flex gap-5 mt-6 border-b hair">
           {ST.map(([k, n]) => <button key={k} className="tab" aria-pressed={status === k} onClick={() => setStatus(k)}>{n}</button>)}

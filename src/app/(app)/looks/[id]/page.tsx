@@ -71,8 +71,8 @@ export default function LookPage() {
       <Collage outfit={o} />
       <section className="px-5 pt-6">
         <div className="flex items-start justify-between gap-4">
-          <div><p className="eyebrow">{o.style_tags.join(" · ")}</p><h1 className="serif-i text-[26px] mt-2 leading-snug">{o.name}</h1></div>
-          {o.total_score != null && <div className="text-right"><p className="display text-4xl leading-none">{o.total_score}</p><p className="eyebrow mt-1">Score</p></div>}
+          <div><p className="eyebrow">{o.style_tags.join(" · ")}</p><h1 className="serif-i text-[16px] mt-2 leading-snug">{o.name}</h1></div>
+          {o.total_score != null && <div className="text-right"><p className="text-[13px] font-medium tabular-nums leading-none">{o.total_score}<span className="mute">/100</span></p></div>}
         </div>
         {a.summary && <p className="text-[15px] leading-relaxed mt-4">{a.summary}</p>}
         {(a as { edited?: boolean }).edited && <p className="text-xs mute mt-2">你手动替换过单品，评分和分析是替换前的。</p>}

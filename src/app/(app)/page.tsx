@@ -60,7 +60,7 @@ export default function Home() {
 
       {!loading && items.length === 0 ? (
         <section className="px-6 pt-24 pb-16 text-center">
-          <p className="serif-i text-[34px] leading-[1.15]">One photo.<br />One wardrobe.<br />Endless outfits.</p>
+          <p className="serif-i text-[20px] leading-[1.5]">One photo.<br />One wardrobe.<br />Endless outfits.</p>
           <p className="text-sm mute mt-8 leading-relaxed">拍下你的衣服、鞋子、首饰，或者直接上传订单截图。<br />剩下的交给 AI。</p>
           <Link href="/add" className="btn btn-solid mt-10 w-full">上传第一件</Link>
         </section>
@@ -68,7 +68,7 @@ export default function Home() {
         <>
           <section className="pt-8">
             <div className="px-5 flex items-end justify-between">
-              <h2 className="display text-[42px] leading-none">Today</h2>
+              <h2 className="display text-[13px] leading-none">Today&apos;s Look</h2>
               <div className="flex items-center gap-5 pb-1">
                 {n > 1 && <span className="caps text-[10px] tabular-nums">{pad(idx + 1)} / {pad(n)}</span>}
                 <button className="link disabled:opacity-30" disabled={gen || owned.length < 2} onClick={() => generate()}>{gen ? "搭配中" : "换一批"}</button>
@@ -85,9 +85,9 @@ export default function Home() {
             {gen && !n && <div className="mx-5 mt-6 plate aspect-[4/5] flex items-center justify-center px-10 text-center"><p className="serif-i text-lg leading-relaxed mute">正在根据天气和你的衣橱<br />搭配今天的造型…</p></div>}
             {!gen && owned.length < 3 && !n && <div className="mx-5 mt-6 plate aspect-[4/5] flex flex-col items-center justify-center px-10 text-center"><p className="serif-i text-xl leading-relaxed">再添加几件衣服，<br />每天这里会出现今日穿搭。</p><p className="eyebrow mt-4">{owned.length} / 3 pieces</p><Link href="/add" className="btn btn-solid mt-8">添加单品</Link></div>}
             {!!n && (
-              <div className={`snap-row gap-4 px-5 pt-6 ${gen ? "opacity-40" : ""}`} style={{ scrollPaddingLeft: 20 }}
-                onScroll={(e) => { const el = e.currentTarget; const c = el.firstElementChild as HTMLElement | null; if (c) setIdx(Math.round(el.scrollLeft / (c.offsetWidth + 16))); }}>
-                {t!.outfits.map((o) => <div key={o.id} className="w-[calc(100vw-40px)] max-w-[540px]"><LookCard outfit={o} /></div>)}
+              <div className={`snap-row pt-5 ${gen ? "opacity-40" : ""}`}
+                onScroll={(e) => { const el = e.currentTarget; const c = el.firstElementChild as HTMLElement | null; if (c) setIdx(Math.round(el.scrollLeft / c.offsetWidth)); }}>
+                {t!.outfits.map((o) => <div key={o.id} className="w-full max-w-xl"><LookCard outfit={o} bleed /></div>)}
               </div>
             )}
           </section>
@@ -95,8 +95,8 @@ export default function Home() {
           <section className="px-5 pt-14">
             <p className="eyebrow mb-2">Studio</p>
             {[["/stylist/studio", "搭配工作台", "按场合让 AI 出几套"], ["/stylist/studio?mode=pin", "指定单品搭配", "围绕一件衣服来搭"], ["/stylist", "问造型师", "买不买、怎么穿、复刻灵感图"], ["/profile?tab=saved", "收藏的穿搭", ""]].map(([h, nm, sub]) => (
-              <Link key={h} href={h} className="flex items-baseline justify-between py-4 border-b hair">
-                <span className="display text-[19px]">{nm}</span>
+              <Link key={h} href={h} className="flex items-baseline justify-between py-[14px] border-b hair">
+                <span className="text-[14px]">{nm}</span>
                 <span className="text-[12px] mute">{sub}</span>
               </Link>
             ))}
@@ -106,7 +106,7 @@ export default function Home() {
           {idle.length > 0 && <Row title="Rediscover" zh="很久没穿" items={idle} />}
           {week.filter((o) => !todayIds.has(o.id)).length > 0 && (
             <section className="pt-14">
-              <div className="px-5 flex items-baseline justify-between"><h2 className="display text-[26px]">This Week</h2><span className="eyebrow">本周的搭配</span></div>
+              <div className="px-5 flex items-baseline justify-between"><h2 className="display text-[13px]">This Week</h2><span className="eyebrow">本周的搭配</span></div>
               <div className="snap-row gap-4 px-5 pt-5" style={{ scrollPaddingLeft: 20 }}>
                 {week.filter((o) => !todayIds.has(o.id)).map((o) => <div key={o.id} className="w-[58%]"><LookCard outfit={o} compact /></div>)}
               </div>
@@ -122,7 +122,7 @@ export default function Home() {
 function Row({ title, zh, items, href }: { title: string; zh: string; items: ReturnType<typeof useStore>["items"]; href?: string }) {
   return (
     <section className="pt-14">
-      <div className="px-5 flex items-baseline justify-between"><h2 className="display text-[26px]">{title}</h2>{href ? <Link href={href} className="link">{zh}</Link> : <span className="eyebrow">{zh}</span>}</div>
+      <div className="px-5 flex items-baseline justify-between"><h2 className="display text-[13px]">{title}</h2>{href ? <Link href={href} className="link">{zh}</Link> : <span className="eyebrow">{zh}</span>}</div>
       <div className="snap-row gap-3 px-5 pt-5" style={{ scrollPaddingLeft: 20 }}>
         {items.map((i) => (
           <Link key={i.id} href={`/wardrobe/${i.id}`} className="w-[40%]">

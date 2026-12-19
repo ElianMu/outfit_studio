@@ -58,12 +58,12 @@ export default function Wardrobe() {
       {loading ? null : list.length === 0 ? (
         <Empty>{items.length ? "没有符合条件的单品。" : <>衣橱还是空的。<br /><Link href="/add" className="underline">上传第一件</Link></>}</Empty>
       ) : (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-8 px-5 pt-6">
+        <div className="grid grid-cols-2 gap-x-px gap-y-6 pt-5">
           {list.map((i) => (
             <Link key={i.id} href={`/wardrobe/${i.id}`} className="block">
               <ItemThumb item={i} className="aspect-[4/5]" />
-              <p className="eyebrow mt-3 truncate text-[var(--fg)]">{[i.brand || CAT[i.category]?.en, i.status !== "owned" ? STATUS_NAME[i.status] : null].filter(Boolean).join(" · ")}</p>
-              <p className="text-[12px] mute mt-1 leading-snug line-clamp-2">{i.name}</p>
+              <p className="eyebrow mt-2.5 px-3 truncate text-[var(--fg)]">{[i.brand || CAT[i.category]?.en, i.status !== "owned" ? STATUS_NAME[i.status] : null].filter(Boolean).join(" · ")}</p>
+              <p className="text-[11px] mute mt-1 px-3 leading-snug line-clamp-2">{i.name}</p>
             </Link>
           ))}
         </div>

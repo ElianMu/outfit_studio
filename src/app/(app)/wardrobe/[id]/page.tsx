@@ -93,7 +93,7 @@ export default function ItemPage() {
 
       <section className="px-5 pt-6">
         {it.brand && <p className="eyebrow">{it.brand}</p>}
-        <h1 className="display text-[28px] leading-tight mt-1">{it.name}</h1>
+        <h1 className="display text-[16px] leading-snug mt-1">{it.name}</h1>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <span className="flex items-center gap-2"><span className="w-3.5 h-3.5 border hair" style={{ background: safeHex(it.color_main) }} />{it.color_name || colorName(it.color_main)}</span>
           {it.size_label && <span>尺码 {it.size_label}</span>}

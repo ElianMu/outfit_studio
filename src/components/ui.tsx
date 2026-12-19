@@ -17,7 +17,8 @@ export function ItemThumb({ item, className = "", fit = "contain", label, bare }
     <div className={`relative overflow-hidden ${bare ? "" : "plate"} ${className}`}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={item?.name || ""} className={`absolute inset-0 w-full h-full blend ${fit === "contain" ? `object-contain ${bare ? "" : "p-[10%]"}` : "object-cover"}`} loading="lazy" />
+        <img src={src} alt={item?.name || ""} loading="lazy"
+          className={`absolute inset-0 w-full h-full ${bare ? "object-contain" : img?.kind === "cutout" && fit === "contain" ? "object-contain p-[12%]" : "object-cover"}`} />
       ) : item ? (
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="w-1/4 aspect-square rounded-full" style={{ background: safeHex(item.color_main) }} />
@@ -53,6 +54,22 @@ export function Collage({ outfit, className = "", ratio = "aspect-[4/5]" }: { ou
   const entries = Object.entries(outfit.slots).map(([slot, id]) => ({ slot, item: byId(id) })).filter((e) => e.item)
     .sort((a, b) => (ORDER.indexOf(a.slot) + 1 || 99) - (ORDER.indexOf(b.slot) + 1 || 99));
   const L = layout(entries.map((e) => e.slot));
+  // Flat-lay only works with clean cut-outs; with plain photos use a lookbook grid like a brand's product page.
+  const allCut = entries.length > 0 && entries.every((e) => e.item!.item_images.some((m) => m.kind === "cutout"));
+  if (!allCut) {
+    const big = entries.filter((e) => ["outer", "set", "top", "inner", "bottom"].includes(e.slot));
+    const small = entries.filter((e) => !big.includes(e));
+    return (
+      <div className={`grid grid-cols-2 gap-px ${className}`}>
+        {big.map((e, i) => <ItemThumb key={e.slot} item={e.item} className={big.length % 2 === 1 && i === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[4/5]"} />)}
+        {small.length > 0 && (
+          <div className="col-span-2 grid grid-cols-4 gap-px">
+            {small.slice(0, 8).map((e) => <ItemThumb key={e.slot} item={e.item} className="aspect-square" />)}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className={`relative plate overflow-hidden ${ratio} ${className}`}>
       {entries.map((e, z) => {
@@ -78,17 +95,17 @@ export function ScoreBars({ scores }: { scores: Record<string, number> }) {
   );
 }
 
-export function LookCard({ outfit, href, compact, index }: { outfit: Outfit; href?: string; compact?: boolean; index?: string }) {
+export function LookCard({ outfit, href, compact, index, bleed }: { outfit: Outfit; href?: string; compact?: boolean; index?: string; bleed?: boolean }) {
   return (
     <Link href={href || `/looks/${outfit.id}`} className="block fade-in">
       <Collage outfit={outfit} />
-      <div className={`${compact ? "pt-3" : "pt-4"} flex items-start justify-between gap-4`}>
+      <div className={`${compact ? "pt-3" : "pt-4"} ${bleed ? "px-5" : ""} flex items-start justify-between gap-4`}>
         <div className="min-w-0">
           {index && <p className="eyebrow mb-2">{index}</p>}
-          <h3 className={`serif-i ${compact ? "text-[16px]" : "text-[22px]"} leading-snug`}>{outfit.name}</h3>
+          <h3 className={`serif-i ${compact ? "text-[11px]" : "text-[13px]"} leading-snug`}>{outfit.name}</h3>
           {!!outfit.style_tags?.length && <p className="eyebrow mt-2 truncate">{outfit.style_tags.slice(0, 3).join(" · ")}</p>}
         </div>
-        {outfit.total_score != null && <div className="text-right shrink-0"><p className={`display ${compact ? "text-xl" : "text-[34px]"} leading-none`}>{outfit.total_score}</p>{!compact && <p className="eyebrow mt-1">Score</p>}</div>}
+        {outfit.total_score != null && <div className="text-right shrink-0"><p className={`tabular-nums font-medium ${compact ? "text-[11px]" : "text-[13px]"} leading-none`}>{outfit.total_score}<span className="mute">/100</span></p></div>}
       </div>
     </Link>
   );
@@ -108,7 +125,7 @@ export function PageHead({ title, en, back, right }: { title: string; en?: strin
           {back && <button onClick={() => r.back()} aria-label="返回" className="-ml-2 w-9 h-9 flex items-center justify-center shrink-0"><IBack /></button>}
           <div className="min-w-0">
             {en && <p className="eyebrow leading-none mb-2">{en}</p>}
-            <h1 className="display text-[26px] leading-none truncate">{title}</h1>
+            <h1 className="display text-[15px] leading-none truncate">{title}</h1>
           </div>
         </div>
         {right && <div className="pb-1 shrink-0">{right}</div>}

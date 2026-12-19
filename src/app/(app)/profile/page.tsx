@@ -232,7 +232,7 @@ function Stats() {
       <div className="grid grid-cols-2 gap-x-6">
         {[["在衣橱", `${s.have.length}`], ["累计购买", Object.entries(s.spend).map(([c, v]) => `${Math.round(v).toLocaleString()} ${c}`).join(" + ") || "—"],
           ["当前持有成本", Object.entries(s.holding).map(([c, v]) => `${Math.round(v).toLocaleString()} ${c}`).join(" + ") || "—"], ["价格覆盖", `${s.priced.length}/${items.length} 件`]].map(([k, v]) => (
-          <div key={k} className="py-5 border-b hair"><p className="eyebrow">{k}</p><p className="display text-[26px] mt-2 break-words leading-tight">{v}</p></div>
+          <div key={k} className="py-5 border-b hair"><p className="eyebrow">{k}</p><p className="text-[22px] font-medium mt-2 break-words leading-tight tabular-nums">{v}</p></div>
         ))}
       </div>
       <p className="text-xs mute -mt-7">没有价格的单品不计入金额。多币种分开统计，下方按金额最多的币种（{s.cur || "—"}）作图。</p>

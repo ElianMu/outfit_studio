@@ -12,14 +12,14 @@
   --font-sans: var(--font-inter), "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
 }
 
-:root { --bg: #FFFFFF; --fg: #111111; --plate: #F4F3F0; --line: #ECEBE8; --mute: #8A8A8A; --accent: #50252B; color-scheme: light; }
+:root { --bg: #FFFFFF; --fg: #000000; --plate: #F2F2F2; --line: #E6E6E6; --mute: #8A8A8A; --accent: #50252B; color-scheme: light; }
 html, body { background: var(--bg); color: var(--fg); }
 body { font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 * { min-width: 0; }
-.display { font-family: var(--font-display); letter-spacing: -0.005em; font-weight: 400; }
-.serif-i { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+.display { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; }
+.serif-i { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
 .wordmark-img { display: block; height: 22px; width: auto; }
-.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mute); }
+.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
 .caps { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
 .hair { border-color: var(--line); }
 .plate { background: var(--plate); }
