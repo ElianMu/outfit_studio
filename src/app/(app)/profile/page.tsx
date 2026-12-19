@@ -125,7 +125,7 @@ function Memories() {
       <p className="text-sm mute">造型师从对话和你的反馈里记下的长期偏好。你可以修改、停用或删除，推荐只会参考启用的记忆。</p>
       <form className="flex gap-2 mt-4" onSubmit={(e) => { e.preventDefault(); create(); }}>
         <input className="field text-sm" placeholder="手动添加，比如：不想连续两天穿一样的衣服" value={add} onChange={(e) => setAdd(e.target.value)} />
-        <button className="btn btn-ghost shrink-0">添加</button>
+        <button className="link shrink-0">添加</button>
       </form>
       {!list.length && <Empty>还没有记忆。告诉造型师你喜欢或不喜欢什么，它会记住。</Empty>}
       <div className="mt-4">
