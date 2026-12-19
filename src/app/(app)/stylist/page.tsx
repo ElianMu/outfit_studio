@@ -115,7 +115,7 @@ export default function Stylist() {
         {err && <p className="text-sm accent">{err}</p>}
         <div ref={end} />
       </div>
-      <div className="sticky bottom-16 bg-[var(--bg)] border-t hair px-4 pt-3 pb-3 mt-6">
+      <div className="sticky bottom-[var(--nav-h)] z-20 bg-[var(--bg)] border-t hair px-4 pt-3 pb-3 mt-6">
         {!!imgs.length && <div className="flex gap-2 mb-2">{imgs.map((i) => (
           <div key={i.path} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}

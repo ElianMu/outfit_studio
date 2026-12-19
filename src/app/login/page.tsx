@@ -63,7 +63,7 @@ export default function Login() {
   });
 
   return (
-    <main className="min-h-dvh flex flex-col safe-t">
+    <main className="min-h-dvh flex flex-col pt-[var(--safe-top)] pb-[var(--safe-bottom)]">
       <div className="flex-1 flex flex-col justify-center px-8 max-w-md mx-auto w-full">
         <p className="eyebrow mb-6">AI Personal Stylist</p>
         <h1><Wordmark className="!h-9" /></h1>

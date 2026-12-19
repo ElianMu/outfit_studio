@@ -119,7 +119,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
 export function PageHead({ title, en, back, right }: { title: string; en?: string; back?: boolean; right?: React.ReactNode }) {
   const r = useRouter();
   return (
-    <header className="safe-t sticky top-0 z-20 bg-[var(--bg)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-20 bg-[var(--bg)]/95 backdrop-blur-sm pt-[var(--safe-top)]">
       <div className="px-5 pt-4 pb-4 flex items-end justify-between gap-3">
         <div className="flex items-end gap-2 min-w-0">
           {back && <button onClick={() => r.back()} aria-label="返回" className="-ml-2 w-9 h-9 flex items-center justify-center shrink-0"><IBack /></button>}
@@ -145,7 +145,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto bg-[var(--bg)] pb-[calc(env(safe-area-inset-bottom)+20px)] fade-in max-w-xl mx-auto">
+      <div className="absolute inset-x-0 bottom-0 max-h-[calc(100dvh-var(--safe-top)-24px)] overflow-y-auto bg-[var(--bg)] pb-[calc(var(--safe-bottom)+20px)] fade-in max-w-xl mx-auto">
         <div className="sticky top-0 bg-[var(--bg)] px-5 h-16 flex items-center justify-between">
           <h2 className="display text-xl">{title}</h2>
           <button onClick={onClose} aria-label="关闭" className="w-10 h-10 -mr-2 flex items-center justify-center"><IClose /></button>
@@ -166,7 +166,7 @@ const NAV = [
 export function BottomNav() {
   const p = usePathname();
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-30 bg-[var(--bg)]/95 backdrop-blur-sm border-t hair pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 inset-x-0 z-30 bg-[var(--bg)]/95 backdrop-blur-sm border-t hair pb-[var(--safe-bottom)]">
       <div className="max-w-xl mx-auto grid grid-cols-5">
         {NAV.map(({ href, n, zh }) => {
           const on = href === "/" ? p === "/" : p.startsWith(href);

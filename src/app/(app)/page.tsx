@@ -52,7 +52,7 @@ export default function Home() {
 
   return (
     <main className="fade-in">
-      <header className="safe-t px-5 pt-7 text-center">
+      <header className="px-5 pt-[calc(var(--safe-top)+24px)] text-center">
         <Wordmark className="mx-auto" />
         <p className="eyebrow mt-3">{dateLine}{w ? <> · {w.city} · {Math.round(w.tempMin)}°–{Math.round(w.tempMax)}°C</> : null}</p>
         {w && <p className="text-[12px] mute mt-1.5">{w.condition} · 体感 {Math.round(w.feelsMin)}°–{Math.round(w.feelsMax)}°{w.precipProb >= 30 ? ` · 降水 ${w.precipProb}%` : ""}{w.windMax >= 30 ? ` · 风大` : ""}</p>}

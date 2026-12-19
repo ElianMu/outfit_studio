@@ -48,5 +48,10 @@ textarea.field { border: 1px solid var(--line); padding: 12px; }
 .scroll-x::-webkit-scrollbar { display: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { .fade-in { animation: fade .35s ease-out; } @keyframes fade { from { opacity: 0; transform: translateY(6px); } } }
-.safe-b { padding-bottom: calc(env(safe-area-inset-bottom) + 72px); }
-.safe-t { padding-top: env(safe-area-inset-top); }
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); --nav-h: calc(56px + var(--safe-bottom)); }
+.safe-b { padding-bottom: calc(var(--nav-h) + 16px); }
+.safe-t { padding-top: var(--safe-top); }
+/* iOS zooms the whole page when a focused field's text is under 16px, which leaves the app looking oversized. */
+input, textarea, select { font-size: 16px !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; overscroll-behavior-y: none; }
