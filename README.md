@@ -15,7 +15,8 @@
 4. **Authentication → URL Configuration**：
    - Site URL：`https://你的域名`
    - Redirect URLs：加上 `https://你的域名/auth/callback`
-5. 第一次用邮箱登录成功后，去 **Authentication → Providers → Email** 关闭 *Allow new users to sign up*。这样除了你没人能注册，应用保持私人。
+5. **Authentication → Email Templates**：在「Magic Link」和「Confirm signup」两个模板正文里各加一行 `验证码：{{ .Token }}`，这样邮件里会带 6 位验证码，在主屏幕 App 里也能登录。
+6. 第一次用邮箱登录成功后，去 **Authentication → Providers → Email** 关闭 *Allow new users to sign up*。这样除了你没人能注册，应用保持私人。
 
 ### 2. Anthropic API Key
 1. 在 <https://console.anthropic.com> 创建账号，充值（建议先充 $10–20），在 **API Keys** 新建一个 key。
