@@ -22,7 +22,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [code, setCode] = useState("");
-  const [mode, setMode] = useState<"code" | "password">("code");
+  const [mode, setMode] = useState<"code" | "password">("password");
   const [sent, setSent] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -70,8 +70,8 @@ export default function Login() {
         <p className="serif-i text-lg mt-4 mute">One photo. One wardrobe. Endless outfits.</p>
 
         <div className="flex gap-6 mt-12">
-          <button className="tab" aria-pressed={mode === "code"} onClick={() => { setMode("code"); setMsg(null); }}>邮箱验证码</button>
           <button className="tab" aria-pressed={mode === "password"} onClick={() => { setMode("password"); setMsg(null); }}>密码</button>
+          <button className="tab" aria-pressed={mode === "code"} onClick={() => { setMode("code"); setMsg(null); }}>邮箱验证码</button>
         </div>
 
         {mode === "code" ? (
