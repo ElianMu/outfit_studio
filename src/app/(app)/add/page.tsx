@@ -21,22 +21,32 @@ export default function Add() {
 
   async function sendFiles(files: FileList | null) {
     if (!files?.length || !uid) return;
-    const list = [...files].slice(0, 30);
+    const list = [...files].slice(0, 40);
     setDone(null);
     const sb = supabaseBrowser();
     const entries: { kind: "image"; storage_path: string }[] = [];
-    for (const [i, f] of list.entries()) {
-      setBusy(`正在上传 ${i + 1}/${list.length}…`);
-      const blob = await shrinkImage(f);
-      const ext = blob.type === "image/jpeg" ? "jpg" : (f.name.split(".").pop() || "jpg").toLowerCase();
-      const path = `${uid}/uploads/${crypto.randomUUID()}.${ext}`;
-      const { error } = await sb.storage.from("wardrobe").upload(path, blob, { contentType: blob.type || "image/jpeg" });
-      if (!error) entries.push({ kind: "image", storage_path: path });
-    }
+    let sent = 0, next = 0;
+    setBusy(`正在上传 0/${list.length}…`);
+    // three at a time: much faster on a phone than one by one
+    const worker = async () => {
+      while (next < list.length) {
+        const f = list[next++];
+        try {
+          const blob = await shrinkImage(f);
+          const ext = blob.type === "image/jpeg" ? "jpg" : (f.name.split(".").pop() || "jpg").toLowerCase();
+          const path = `${uid}/uploads/${crypto.randomUUID()}.${ext}`;
+          const { error } = await sb.storage.from("wardrobe").upload(path, blob, { contentType: blob.type || "image/jpeg" });
+          if (!error) entries.push({ kind: "image", storage_path: path });
+        } catch { /* skip unreadable file */ }
+        setBusy(`正在上传 ${++sent}/${list.length}…`);
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    const skippedNote = files.length > 40 ? `（一次最多 40 张，后面 ${files.length - 40} 张请再选一次）` : "";
     if (!entries.length) { setBusy(null); setDone("上传失败，请检查网络后再试。"); return; }
     try {
       await api("/api/uploads", { entries, status, note: note || undefined });
-      setDone(`${entries.length} 张已交给 AI。识别、拆分、裁剪和入库会在后台完成，你现在就可以离开。`);
+      setDone(`${entries.length} 张已交给 AI${skippedNote}。识别、拆分、裁剪和入库会在后台完成，你现在就可以离开。`);
       setNote("");
     } catch (e) { setDone((e as Error).message); }
     setBusy(null); refreshUploads();
@@ -63,7 +73,7 @@ export default function Add() {
         </div>
         <div className="grid grid-cols-2 gap-3 mt-5">
           <button className="plate h-36 flex flex-col items-center justify-center gap-3 text-sm" disabled={!!busy} onClick={() => cam.current?.click()}><ICamera className="w-7 h-7" />拍照</button>
-          <button className="plate h-36 flex flex-col items-center justify-center gap-3 text-sm" disabled={!!busy} onClick={() => lib.current?.click()}><IImage className="w-7 h-7" />相册 / 截图</button>
+          <button className="plate h-36 flex flex-col items-center justify-center gap-3 text-sm" disabled={!!busy} onClick={() => lib.current?.click()}><IImage className="w-7 h-7" /><span>相册 / 截图<span className="block text-xs mute mt-1">可多选，一次最多 40 张</span></span></button>
         </div>
         <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { sendFiles(e.target.files); e.target.value = ""; }} />
         <input ref={lib} type="file" accept="image/*" multiple hidden onChange={(e) => { sendFiles(e.target.files); e.target.value = ""; }} />

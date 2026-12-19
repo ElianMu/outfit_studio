@@ -53,6 +53,15 @@ export default function ItemPage() {
     } catch (e) { setMsg((e as Error).message); }
     setBusy(false);
   }
+  async function restudio() {
+    setBusy(true); setMsg("正在重新做白底商品图…");
+    try {
+      const j = await api<{ cut: number }>("/api/items/studio", { ids: [id], force: true });
+      setMsg(j.cut ? "已换成新的白底商品图。" : "这张照片背景太杂，抠不干净。可以在上面切到“裁剪”或“原图”设为主图，或在纯色背景上重拍一张。");
+      await refresh(); setImg(0);
+    } catch (e) { setMsg((e as Error).message); }
+    setBusy(false);
+  }
   async function setPrimary(imgId: string) {
     await sb.from("item_images").update({ is_primary: false }).eq("item_id", id);
     await sb.from("item_images").update({ is_primary: true }).eq("id", imgId);
@@ -82,12 +91,14 @@ export default function ItemPage() {
           <img src={url(cur.storage_path)} alt={it.name} className="absolute inset-0 w-full h-full object-contain p-[6%]" />
         ) : <div className="absolute inset-0 flex items-center justify-center"><span className="w-24 h-24 rounded-full" style={{ background: safeHex(it.color_main) }} /></div>}
       </div>
-      {imgs.length > 1 && (
-        <div className="px-5 pt-3 flex gap-4 text-xs scroll-x">
-          {imgs.map((m, i) => (
-            <button key={m.id} onClick={() => setImg(i)} className={`tab ${i === img ? "" : ""}`} aria-pressed={i === img}>{IMGK[m.kind] || m.kind}{m.is_primary ? " · 主图" : ""}</button>
+      {imgs.length > 0 && (
+        <div className="px-5 pt-3 flex items-center gap-4 text-xs scroll-x">
+          {imgs.length > 1 && imgs.map((m, i) => (
+            <button key={m.id} onClick={() => setImg(i)} className="tab" aria-pressed={i === img}>{IMGK[m.kind] || m.kind}{m.is_primary ? " · 主图" : ""}</button>
           ))}
-          {cur && !cur.is_primary && <button className="text-xs underline ml-auto shrink-0" onClick={() => setPrimary(cur.id)}>设为主图</button>}
+          {cur && !cur.is_primary
+            ? <button className="text-xs underline ml-auto shrink-0" onClick={() => setPrimary(cur.id)}>设为主图</button>
+            : <button className="text-xs underline ml-auto shrink-0" disabled={busy} onClick={restudio}>重做白底图</button>}
         </div>
       )}
 

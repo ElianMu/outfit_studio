@@ -17,7 +17,7 @@ export const useStore = () => useContext(Ctx)!;
 export function primaryImage(it?: ItemFull) {
   if (!it?.item_images?.length) return undefined;
   const imgs = it.item_images;
-  return imgs.find((i) => i.kind === "cutout") || imgs.find((i) => i.is_primary) || imgs.find((i) => i.kind === "crop") || imgs[0];
+  return imgs.find((i) => i.is_primary) || imgs.find((i) => i.kind === "cutout") || imgs.find((i) => i.kind === "crop") || imgs[0];
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {

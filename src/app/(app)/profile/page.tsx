@@ -274,11 +274,26 @@ function Saved() {
 const ALL_TABLES = ["outfit_items", "outfit_feedback", "wear_history", "daily_briefs", "messages", "conversations", "item_attributes", "item_measurements", "item_sources", "item_images", "purchase_records", "wishlist", "uploads", "outfits", "wardrobe_items", "user_memories", "style_preferences", "body_measurements", "user_profiles", "inspiration_images", "packing_lists", "travel_plans"];
 function Settings() {
   const sb = supabaseBrowser();
-  const { uid } = useStore();
+  const { uid, refresh } = useStore();
   const [cut, setCut] = useState(true);
   const [sure, setSure] = useState(0);
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => { setCut(localStorage.getItem(BG_KEY) !== "off"); }, []);
+  const [studio, setStudio] = useState<string | null>(null);
+  async function studioAll() {
+    let after: string | null = null, cut = 0, left = 0, guard = 0;
+    setStudio("正在把旧照片统一成白底商品图…");
+    try {
+      do {
+        const j: { cut: number; busy: number; next: string | null } = await api("/api/items/studio", after ? { after } : {});
+        cut += j.cut; left += j.busy; after = j.next;
+        setStudio(`正在处理… 已完成 ${cut} 件`);
+      } while (after && ++guard < 100);
+      setStudio(!cut && !left ? "所有单品都已经有白底图了。" : `完成：${cut} 件换成了白底图。${left ? `${left} 件背景太杂，${laterNote()}` : ""}`);
+      refresh();
+    } catch (e) { setStudio((e as Error).message); }
+  }
+  const laterNote = () => (localStorage.getItem(BG_KEY) === "off" ? "打开上面的“自动去背景”后会在手机上继续处理。" : "会在你打开 app 时由手机上的模型继续处理。");
   async function wipe() {
     if (sure < 2) { setSure(sure + 1); return; }
     setMsg("正在删除…");
@@ -300,6 +315,11 @@ function Settings() {
         <span><span className="block">自动去背景</span><span className="mute text-xs">在你的手机上运行开源模型，第一次会下载约 40MB。关掉后只用裁剪图。</span></span>
         <input type="checkbox" className="mt-1 w-5 h-5" checked={cut} onChange={(e) => { setCut(e.target.checked); localStorage.setItem(BG_KEY, e.target.checked ? "on" : "off"); }} />
       </label>
+      <div>
+        <button className="btn btn-ghost w-full" disabled={!!studio && studio.startsWith("正在")} onClick={studioAll}>旧照片统一成白底商品图</button>
+        <p className="mute text-xs mt-2">只处理还没有白底图的单品。某件抠得不好，可以进单品页点“重做白底图”。</p>
+        {studio && <p className="mt-2" role="status">{studio}</p>}
+      </div>
       <div>
         <p className="eyebrow mb-3">导出数据</p>
         <div className="grid grid-cols-2 gap-3"><a className="btn btn-ghost" href="/api/export?format=json">全部数据 JSON</a><a className="btn btn-ghost" href="/api/export?format=csv">衣橱 CSV</a></div>

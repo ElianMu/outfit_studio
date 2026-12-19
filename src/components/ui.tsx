@@ -55,7 +55,7 @@ export function Collage({ outfit, className = "", ratio = "aspect-[4/5]" }: { ou
     .sort((a, b) => (ORDER.indexOf(a.slot) + 1 || 99) - (ORDER.indexOf(b.slot) + 1 || 99));
   const L = layout(entries.map((e) => e.slot));
   // Flat-lay only works with clean cut-outs; with plain photos use a lookbook grid like a brand's product page.
-  const allCut = entries.length > 0 && entries.every((e) => e.item!.item_images.some((m) => m.kind === "cutout"));
+  const allCut = entries.length > 0 && entries.every((e) => primaryImage(e.item)?.kind === "cutout");
   if (!allCut) {
     const big = entries.filter((e) => ["outer", "set", "top", "inner", "bottom"].includes(e.slot));
     const small = entries.filter((e) => !big.includes(e));
